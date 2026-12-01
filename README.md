@@ -41,6 +41,8 @@ sources/lyubov_original_brief.md   исходный бриф из файла «�
 travel-os/                     личная система поездок Бориса (не про suroast): офлайн-приложение, см. travel-os/README.md
 research/financing_debt_equity_hybrid.md  разбор «долг, доля или гибрид» для раунда 6 млн Kč (копия документа https://claude.ai/artifact/6tzhovLu9yMNebpTP7R5go)
 merch/                         мерч: принты футболок (EN/CZ/RU, светлые/тёмные, v2 белые), превью и файлы для печати, см. merch/README_print.md
+ad/coffee-for-everyone.html      рекламный ролик «Кофе для каждого» (HTML-анимация, копия https://claude.ai/artifact/LGycZmfkZs8ub8YR59YBJ8)
+ad/suroast-investor-film.html    ролик для инвесторов «suroast for investors», без суммы займа (копия https://claude.ai/artifact/BQpbFUS5ELUDm72HU444At)
 ```
 
 Оригиналы Night Shift: бренд-бук https://claude.ai/artifact/HV3reU8X1qDMFCuYisqeGx · презентация https://claude.ai/artifact/1HwcTXNaSJX5ui89ZtJgX6

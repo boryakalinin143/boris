@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8"><title>SUR — jak funguje kazeta</title>
+<style>
+body{margin:0;background:#EEF5FA;font-family:Inter,system-ui,sans-serif;color:#1A120A;display:flex;flex-direction:column;align-items:center}
+h1{font-size:28px;margin:28px 0 4px}#cap{font-size:20px;height:28px;margin:6px 0 10px;font-weight:600}
+svg{width:min(1300px,96vw);height:auto}
+.steps{display:flex;gap:8px;margin:10px 0 30px;flex-wrap:wrap;justify-content:center}
+.steps button{border:1px solid #1A120A33;background:#fff;border-radius:20px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer}
+.steps button.on{background:#1A120A;color:#F7EAD6}
+</style></head><body>
+<h1>SUR — jak funguje „kazeta“</h1><div id="cap"></div>
+<svg id="s" viewBox="0 0 1900 820"></svg>
+<div class="steps" id="steps"></div>
+<script>
+const C={sleeveA:'#E8BC84',sleeve:'#DCA564',sleeveB:'#C9904F',top:'#EAC088',side:'#C48248',ink:'#1A120A',pouch:'#D49A5A',pouchTop:'#E6B67A',zip:'#F0D2A6',bean:'#5A2A10',bg:'#EEF5FA'};
+const STEPS=[[0,1.2,'1 · Pouzdro na polici — vidět je číslo a barva'],[1.2,3.2,'2 · Prst do výřezu, sáček vyjíždí jako kazeta'],[3.2,4.6,'3 · Otevři zip u konce sáčku'],[4.6,6.2,'4 · Nasyp kávu'],[6.2,7.4,'5 · Zavři zip stiskem'],[7.4,9.2,'6 · Zasuň sáček zpět do pouzdra'],[9.2,10.4,'']];
+const T=10.4;const ease=x=>x<0?0:x>1?1:x*x*(3-2*x);
+function seg(t,a,b){return ease((t-a)/(b-a))}
+function draw(t){
+ const out=seg(t,1.2,3.2)-seg(t,7.4,9.2);       // slide 0..1
+ const open=seg(t,3.2,4.6)-seg(t,6.2,7.4);       // zip open 0..1
+ const pour=seg(t,4.6,5.2)-seg(t,5.6,6.2);       // tilt beans
+ const X=120,Y=260,W=880,H=360,dx=70,dy=70,PW=820,PH=330;
+ const px=X+20+out*620, py=Y+15;
+ let g='';
+ // pouch body (behind sleeve)
+ g+=`<polygon points="${px},${py} ${px+PW},${py} ${px+PW+dx*.8},${py-dy*.8} ${px+dx*.8},${py-dy*.8}" fill="${C.pouchTop}"/>`;
+ g+=`<rect x="${px}" y="${py}" width="${PW}" height="${PH}" rx="8" fill="${C.pouch}"/>`;
+ g+=`<rect x="${px+PW-70}" y="${py}" width="70" height="${PH}" fill="${C.zip}" opacity=".55"/>`;
+ g+=`<line x1="${px+PW-50}" y1="${py+10}" x2="${px+PW-50}" y2="${py+PH-10}" stroke="${C.ink}" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>`;
+ g+=`<text x="${px+PW-330}" y="${py+PH-40}" font-size="210" font-weight="500" letter-spacing="-10" fill="${C.ink}">115</text>`;
+ // zip opening: the end flap swings out to the right
+ if(open>0){const ox=px+PW, ang=open*55;
+   g+=`<g transform="translate(${ox} ${py+PH/2}) rotate(${-ang*0.15}) "><path d="M0 ${-PH/2} Q ${30+open*60} 0 0 ${PH/2}" fill="none" stroke="${C.ink}" stroke-width="2" opacity="${open}"/></g>`;
+   g+=`<ellipse cx="${ox+8}" cy="${py+PH/2}" rx="${10+open*26}" ry="${PH/2-14}" fill="#2B1408" opacity="${open*.9}"/>`;
+   if(pour>0){for(let i=0;i<26;i++){const bx=ox+30+((i*37)%60)+pour*40,by=py+PH/2+((i*53)%120)-20+pour*(80+(i%7)*25);g+=`<ellipse cx="${bx}" cy="${by}" rx="7" ry="5" fill="${C.bean}" opacity="${pour}"/>`;}
+     g+=`<path d="M ${ox+40} ${py+PH+150} h 160 l -20 90 h -120 z" fill="#fff" stroke="${C.ink}" stroke-opacity=".3" stroke-width="2"/>`; }
+ }
+ // sleeve: right end face (open), top face, front
+ g+=`<polygon points="${X+W},${Y} ${X+W+dx},${Y-dy} ${X+W+dx},${Y+H-dy} ${X+W},${Y+H}" fill="${C.side}"/>`;
+ if(out<0.02) g+=`<polygon points="${X+W+8},${Y+14} ${X+W+dx-6},${Y-dy+18} ${X+W+dx-6},${Y+H-dy-6} ${X+W+8},${Y+H-10}" fill="${C.pouch}"/>`;
+ g+=`<polygon points="${X},${Y} ${X+dx},${Y-dy} ${X+W+dx},${Y-dy} ${X+W},${Y}" fill="${C.top}"/>`;
+ g+=`<text transform="matrix(1 0 -1 1 ${X+40+dx} ${Y-14})" font-size="44" font-weight="500" fill="${C.ink}" transform-origin="0 0">115</text>`;
+ g+=`<defs><linearGradient id="fg" x1="0" x2="1"><stop offset="0" stop-color="${C.sleeveA}"/><stop offset=".5" stop-color="${C.sleeve}"/><stop offset="1" stop-color="${C.sleeveB}"/></linearGradient></defs>`;
+ // front with finger cut
+ const cx=X+W, cy=Y+H/2;
+ g+=`<path d="M ${X} ${Y} H ${cx} V ${cy-80} C ${cx} ${cy-55} ${cx-50} ${cy-60} ${cx-50} ${cy-30} V ${cy+30} C ${cx-50} ${cy+60} ${cx} ${cy+55} ${cx} ${cy+80} V ${Y+H} H ${X} Z" fill="url(#fg)"/>`;
+ g+=`<text x="${X+34}" y="${Y+52}" font-size="26" font-weight="700" letter-spacing="7" fill="${C.ink}">SUR</text>`;
+ g+=`<text x="${X+20}" y="${Y+H-30}" font-size="250" font-weight="500" letter-spacing="-12" fill="${C.ink}">115</text>`;
+ g+=`<rect x="${X+590}" y="${Y+30}" width="170" height="180" rx="8" fill="#FBF6EE"/><text x="${X+606}" y="${Y+62}" font-size="16" font-weight="700" fill="${C.ink}">ETIOPIE</text><text x="${X+606}" y="${Y+84}" font-size="12" fill="${C.ink}" opacity=".7">Guji · praná · 2150 m</text>`;
+ g+=`<text x="${X+600}" y="${Y+H-30}" font-size="16" font-weight="600" fill="${C.ink}">200 g · zrnková káva</text>`;
+ // finger hint
+ const fh=seg(t,0.8,1.4)-seg(t,2.6,3.0);
+ if(fh>0) g+=`<circle cx="${cx-30+out*620}" cy="${cy}" r="26" fill="#1A120A" opacity="${fh*.25}"/>`;
+ document.getElementById('s').innerHTML=g;
+ const st=STEPS.find(s=>t>=s[0]&&t<s[1])||STEPS[0];document.getElementById('cap').textContent=st[2];
+ [...document.querySelectorAll('.steps button')].forEach((b,i)=>b.classList.toggle('on',STEPS[i]===st));
+}
+let t0=performance.now(),manual=null;
+STEPS.slice(0,6).forEach((s,i)=>{const b=document.createElement('button');b.textContent=s[2].split(' · ')[0]+' · '+s[2].split(' · ')[1].split(',')[0].split(' —')[0];b.onclick=()=>{manual=s[0]+0.01;t0=performance.now()-manual*1000;};document.getElementById('steps').appendChild(b);});
+function loop(now){const t=window.__T!==undefined?window.__T:((now-t0)/1000)%T;draw(t);requestAnimationFrame(loop)}requestAnimationFrame(loop);
+</script></body></html>

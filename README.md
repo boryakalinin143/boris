@@ -55,3 +55,7 @@ ad/suroast-investor-film.html    ролик для инвесторов «suroas
 brand/logo/                    варианты логотипа SUR (A–H: полный, знак, на голубом), PNG + SVG, доска SUR_logo_board, генератор в _generator/
 packaging/                     упаковка: кассета v1/v2, подход «Nespresso» v3, 1 кг и дрипы, пояснительные карточки (CZ), анимация кассеты
 research/specialty_roasters_growth.md  «Как выросли крупные specialty-обжарки» (Tasty Coffee, Counter Culture и др., выводы для SUR; копия https://claude.ai/artifact/PdMU4XmxxdugRxqVCBJwWZ)
+brain/                         «Мозг SUR»: сводная страница проекта (index.html, варианты v2_ios и v4), библиотека превью и брифов в lib/ (копия https://claude.ai/artifact/EF2hM8428fFcyED64XxYFL)
+coffee-db/                     база лотов и обжарок coffee_db.xlsx (лоты, обжарки, Agtron-линейка, каппинг) и карточки кривых в curves/
+coffee-lab-os/                 описание Personal Coffee Lab OS (https://claude.ai/artifact/RwhaGCST21Kc7JgBbtCFoG)
+coffee-library/                библиотека обжарщика: наука, сорта, происхождения, дефекты обжарки, уроки, линейка 65–115, рынок и климат (без папки с присланными PDF-материалами)
